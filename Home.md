@@ -6,6 +6,9 @@
 > * Iniciar sessión de SSH en dispositivo esclavo (o local). **[ssh pi@rpi.lania1.local]**
 > * Ejecutar comando **[ssh-keygen -t rsa]** para generar archivo llave (par publico/privado) de SSH. Este genera la llave y la copia en el folder ssh para que al conectarse shh busque y compara, es decir si tiene la copia deja pasar. RSA es el encriptamiento más utilizado.
 
+![](https://www.dropbox.com/s/76obsajptg7qybz/Img1.png?dl=0)
+
+
 > * Aceptar opción por default para almacenamiento de archivo, regularmente en directorio home de usuario.
 > * Ingresar contraseña de llave. Para el ejemplo se utilizará cadena vacía (Tecla Enter).
 
