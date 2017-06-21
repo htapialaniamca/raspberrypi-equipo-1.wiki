@@ -13,48 +13,48 @@ Zavaleta Ibarra Luis Abraham<br>__
 <li> Tarjeta Raspberry PI (para está práctica se utiliza la tipo PI 2)</li>
 <li> Tarjeta MicroSD (para está practica se utiliza una de 32 GB)</li>
 <li> Monitor con entrada HDMI</li>
-<li> Cable HDMI <font color='red'> (Se recomienda no hacer uso de adaptadores HDMI debido al consumo de energía)</font></li>
+<li> Cable HDMI <font color='red'> (Se recomienda no hacer uso de adaptadores HDMI)</font></li>
 <li> Teclado y mouse (conexión USB)</li>
 <li> Cable UTP</li>
 <li> Cargador de 5V</li>
 
 ## Etapa 1. Instalación del Sistema Operativo.
-* Requieres descargar la imagen del sistema operativo Raspbien desde la siguiente URL: https://www.raspberrypi.org/downloads/
-2. Al momento de realizar esta práctica se hace uso de la versión RASPBIAN JESSIE WITH PIXEL. Descarga el archivo .zip
-3. Una vez que descargaste el archivo, se debe descomprimir y utilizar un programa generador de imágenes de disco. La opción más conocida para Windows es Win32 DIsk Imager.
+* Se requiere descargar la imagen del sistema operativo Raspbien desde la siguiente URL: https://www.raspberrypi.org/downloads/
+2. Al momento de realizar esta práctica se hace uso de la versión RASPBIAN JESSIE. Descarga el archivo .zip
+3. Una vez descargado el archivo, se debe descomprimir y utilizar un generador de imagen de disco. La opción más conocida para Windows es Win32 DIsk Imager.
 4. Ejecutar el programa Win32 DIsk Imager en modo administrador.
 5. Seleccionar el archivo .ISO que se obtuvo de descomprimir el archivo .zip
 6. Seleccionar la tarjeta MicroSD donde se instalará la imagen.
 7. Una vez que el sistema está cargado en la tarjeta, se puede proceder a insertarla cuidadosamente en la RaspPi
 
 ## Etapa 2. Conexión.
-* Asegurate que el cargador cubre con los requisitos de voltaje, para que no causes un daño en la tarjeta.
-2. Conecta todos los periféricos a la tarjeta RaspPi antes de conectar el cargador.
-3. Una vez conectada la tarjeta se comienza a cargar el sistema operativo es sumamente importante no desconectar de la corriente durante esté paso de carga ya que se pueden provocar daños a la imagen.
+* Se debe asegurar que el cargador cubre con los requisitos de voltaje, para no causar daño en la tarjeta.
+2. Conectar todos los periféricos a la tarjeta RaspPi antes de conectar el cargador.
+3. Una vez conectada la tarjeta se comienza a cargar el sistema operativo, es sumamente importante no desconectar de la corriente durante esté paso de carga ya que se pueden provocar daños a la tarjeta.
 
 ## Etapa 3. Configuración. 
 * Ingresar a una terminal de sistema operativo y ejecutar el comando :
 
 **$ sudo raspi-config**
 
-* Se mostrará una lista de opciones donde se selecciona ampliar la imagen
+* Se mostrará una lista de opciones donde se debe seleccionar ampliar la imagen
 3. Dentro de la misma ventana de configuración del sistema se puede realizar el cambio de contraseña de acceso. Para este ejercicio se hace uso de la contraseña : **lania1**
-4. Cambiar el hostname de la tarjeta para poder identificarla en la red, para este ejercicio se utiliza el comando: 
+4. Cambiar el hostname de la tarjeta para poder identificarla en la red, para este ejercicio se utiliza el nombre : 
 
 **$ rpi-lania1**
 
 * Se reinicia la sesión para que cobren efecto los cambios, dar clic en **finish**
-* Al reiniciarle la tarjeta pedirá la contraseña que se modifico anteriormente.
-2. Abrir una termina y ejecutar los siguientes pasos
+* Al reiniciarle la tarjeta pedirá la contraseña que se modificó anteriormente.
+2. Abrir una terminal y realizar los siguientes pasos
 3. Actualizar la lista de paquetes del sistema operativo mediante el comando
 
 **$ sudo apt-get update**
 
-* Cuando el comando anterior a terminado de descargar a lista de paquetes, se puede proceder a actualizarlos con el comando <font color='red'>(**NOTA:** no realizar este paso no afecta la configuración, este proceso puede tardar dependiendo de las condiciones de la red y el número de paquetes)</font>
+* Cuando el comando anterior a terminado de descargar la lista de paquetes, se puede proceder a actualizarlos con el comando <font color='red'>(**NOTA:** no realizar este paso no afecta la configuración, este proceso puede tardar dependiendo de las condiciones de la red y el número de paquetes)</font>
 
 **$ sudo apt-get upgrade **
 
-* Se debe realizar la instalación del lenguaje de programación fortran, el cual es un lenguaje que está especialmente adaptado al cálculo numérico y a la computación científica. Para ello, se debe hacer uso del siguiente comando para instalarse
+* Se debe realizar la instalación del lenguaje de programación fortran, el cual está especialmente adaptado al cálculo numérico y a la computación científica. Para ello, se debe hacer uso del siguiente comando
 
 **$ sudo apt-get install gfortran **
 
@@ -67,7 +67,7 @@ Zavaleta Ibarra Luis Abraham<br>__
 **$ cd ~/mpich2**
 
 * Se debe obtener el paquete fuente de MPI de Argonne, para ello se ejecuta el comando: 
-<font color='red'>(**NOTA:** no se recomienda escribir manualmente la liga ya que puede ocacionar errores)</font>
+<font color='red'>(**NOTA:** no se recomienda escribir manualmente la liga ya que puede ocasionar errores)</font>
 
 **$ wget http://www.mpich.org/static/tarballs/1.4.1p1/mpich2-1.4p1.tar.gz**
 
@@ -144,7 +144,7 @@ Zavaleta Ibarra Luis Abraham<br>__
 
 * Ejecutar el siguiente comando para comprobar que mpi está funcionando de manera correcta. Este comando sirve para realizar la prueba con un solo nodo
 
-** $ mpiexec -f machinefile –n 1 hostname.**
+** $ mpiexec -f machinefile –n 1 hostname**
 
 * la salida debe ser el nombre host de la placa que se configuró en la etapa 3 paso 4.
 
@@ -155,8 +155,8 @@ Zavaleta Ibarra Luis Abraham<br>__
 
 **$ mpiexec -f machinefile -n 1 ~/mpich_build/examples/cpi**
 
-Si la pruena es satidfactoria, se tendra una salida así: **<br>Process 0 of 2 is on raspberrypi<br>Process 1 of 2 is on raspberrypi<br>pi is approximately 3.1415926544231318, Error is 0.0000000008333387**
+Si la prueba es satisfactoria, se tendrá una salida así: **<br>Process 0 of 2 is on raspberrypi<br>Process 1 of 2 is on raspberrypi<br>pi is approximately 3.1415926544231318, Error is 0.0000000008333387**
 
-* Por último se ejecuta el siguiente comando para apagar la RaspPi de manera segura. 
+* Por último, se ejecuta el siguiente comando para apagar la RaspPi de manera segura. 
 
 **$ sudo poweroff**
