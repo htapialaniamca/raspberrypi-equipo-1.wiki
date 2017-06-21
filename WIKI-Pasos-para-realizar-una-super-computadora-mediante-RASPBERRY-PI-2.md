@@ -113,7 +113,7 @@ Zavaleta Ibarra Luis Abraham<br>__
 
 * Agregar en la parte inferior del archivo las siguientes lineas y guardar:
 
-**# Add MPI to path<br> PATH="PATH:/home/rpimpi/mpich2-install/bin"**
+**# Add MPI to path<br> PATH="$PATH:/home/rpimpi/mpich2-install/bin"**
 
 * Reiniciar la tarjeta RaspPi para que se apliquen los cambios al archivo .profile
 
@@ -122,3 +122,41 @@ Zavaleta Ibarra Luis Abraham<br>__
 * Comprobar la instalación de los archivos mpicc y mpiexec
 
 **$ which mpicc**
+**$ which mpiexec**
+
+* Regresar al directorio home
+
+**$ cd ~/** 
+
+* Crear un directorio para realizar pruebas e ingresar en él
+
+**$ mkdir mpi_testing**
+
+**$ cd mpi_testing**
+
+* Obtener y copiar la dirección IP y de la tarjeta con el comando
+
+**$ ifconfig**
+
+* Crear un archivo con el nombre de machinefile y agregar la dirección IP obtenida
+
+** $nano machinefile**
+
+* Ejecutar el siguiente comando para comprobar que mpi está funcionando de manera correcta. Este comando sirve para realizar la prueba con un solo nodo
+
+** $ mpiexec -f machinefile –n 1 hostname.**
+
+* la salida debe ser el nombre host de la placa que se configuró en la etapa 3 paso 4.
+
+## Etapa 3. Prueba local. 
+* Se ejecuta el siguiente código de ejemplo en C, llamado CPI. En el subdirectorio donde se ha construido MPI.
+
+**$ cd /home/pi/mpi_testing**
+
+**$ mpiexec -f machinefile -n 1 ~/mpich_build/examples/cpi**
+
+Si la pruena es satidfactoria, se tendra una salida así: **<br>Process 0 of 2 is on raspberrypi<br>Process 1 of 2 is on raspberrypi<br>pi is approximately 3.1415926544231318, Error is 0.0000000008333387**
+
+* Por último se ejecuta el siguiente comando para apagar la RaspPi de manera segura. 
+
+**$ sudo poweroff**
