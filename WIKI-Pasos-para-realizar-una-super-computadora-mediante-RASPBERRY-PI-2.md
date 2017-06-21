@@ -40,3 +40,85 @@ Zavaleta Ibarra Luis Abraham<br>__
 * Se mostrará una lista de opciones donde se selecciona ampliar la imagen
 3. Dentro de la misma ventana de configuración del sistema se puede realizar el cambio de contraseña de acceso. Para este ejercicio se hace uso de la contraseña : **lania1**
 4. Cambiar el hostname de la tarjeta para poder identificarla en la red, para este ejercicio se utiliza el comando: 
+
+**$ rpi-lania1**
+
+* Se reinicia la sesión para que cobren efecto los cambios, dar clic en **finish**
+* Al reiniciarle la tarjeta pedirá la contraseña que se modifico anteriormente.
+2. Abrir una termina y ejecutar los siguientes pasos
+3. Actualizar la lista de paquetes del sistema operativo mediante el comando
+
+**$ sudo apt-get update**
+
+* Cuando el comando anterior a terminado de descargar a lista de paquetes, se puede proceder a actualizarlos con el comando <font color='red'>(**NOTA:** no realizar este paso no afecta la configuración, este proceso puede tardar dependiendo de las condiciones de la red y el número de paquetes)</font>
+
+**$ sudo apt-get upgrade **
+
+* Se debe realizar la instalación del lenguaje de programación fortran, el cual es un lenguaje que está especialmente adaptado al cálculo numérico y a la computación científica. Para ello, se debe hacer uso del siguiente comando para instalarse
+
+**$ sudo apt-get install gfortran **
+
+* Crear un directorio llamado mpich2
+
+**$ mkdir /home/pi/mpich2**
+
+* Ingresar al directorio con el comando
+
+**$ cd ~/mpich2**
+
+* Se debe obtener el paquete fuente de MPI de Argonne, para ello se ejecuta el comando: 
+<font color='red'>(**NOTA:** no se recomienda escribir manualmente la liga ya que puede ocacionar errores)</font>
+
+**$ wget http://www.mpich.org/static/tarballs/1.4.1p1/mpich2-1.4p1.tar.gz**
+
+* Finalizada la descarga, desempaquetar el contenido del archivo con el comando:
+
+**$ tar xfz mpich2-1.4.1p1.tar.gz**
+
+* Crear un nuevo directorio para almacenar el material compilado:
+
+**$ sudo mkdir /home/rpimpi/**
+
+* Se procede a realizar la instalación ejecutando el comando:
+
+**$ sudo mkdir /home/rpimpi/mpich2-install** 
+
+* Se realiza la construcción del directorio con el comando
+
+**$ mkdir /home/pi/mpich_build**
+
+* Ir al directorio
+
+**$ cd /home/pi/mpich_build**
+
+* Se procede a configurar mpi (instalado anteriormente) con el comando : <font color='red'>(**NOTA:** Es normal que este paso demore, durante esta practica tardo entre 10 y 20 min)</font>
+
+**$ sudo /home/pi/mpich2/mpich2-1.4.1p1/configure- prefix=/home/rpimpi/mpich2-install**
+
+* Para crear los archivos se hace uso del comando : <font color='red'>(**NOTA:** Es normal que este paso demora, durante esta practica tardo entre 10 y 20 min)</font>
+
+**$ sudo make**
+
+* La instalación de los archivos se lleva a cabo mediante el comando:
+
+**$ sudo make install**
+
+* Añadir la dirección donde se colocó la instalación mediante el comando:
+
+** export PATH=$PATH:/home/rpimpi/mpich2-install/bin**
+
+* Editar el archivo .profile con el comando :
+
+**$ nano ~/.profile**
+
+* Agregar en la parte inferior del archivo las siguientes lineas y guardar:
+
+**# Add MPI to path<br> PATH="PATH:/home/rpimpi/mpich2-install/bin"**
+
+* Reiniciar la tarjeta RaspPi para que se apliquen los cambios al archivo .profile
+
+**$ reboot**
+
+* Comprobar la instalación de los archivos mpicc y mpiexec
+
+**$ which mpicc**
