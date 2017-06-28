@@ -20,17 +20,17 @@ Zavaleta Ibarra Luis Abraham<br>__
 
 ## Etapa 1. Instalación del Sistema Operativo.
 * Se requiere descargar la imagen del sistema operativo Raspbien desde la siguiente URL: https://www.raspberrypi.org/downloads/
-2. Al momento de realizar esta práctica se hace uso de la versión RASPBIAN JESSIE. Descarga el archivo .zip
-3. Una vez descargado el archivo, se debe descomprimir y utilizar un generador de imagen de disco. La opción más conocida para Windows es Win32 DIsk Imager.
-4. Ejecutar el programa Win32 DIsk Imager en modo administrador.
-5. Seleccionar el archivo .ISO que se obtuvo de descomprimir el archivo .zip
-6. Seleccionar la tarjeta MicroSD donde se instalará la imagen.
-7. Una vez que el sistema está cargado en la tarjeta, se puede proceder a insertarla cuidadosamente en la RaspPi
+* Al momento de realizar esta práctica se hace uso de la versión RASPBIAN JESSIE. Descarga el archivo .zip
+* Una vez descargado el archivo, se debe descomprimir y utilizar un generador de imagen de disco. La opción más conocida para Windows es Win32 DIsk Imager.
+* Ejecutar el programa Win32 DIsk Imager en modo administrador.
+* Seleccionar el archivo .ISO que se obtuvo de descomprimir el archivo .zip
+* Seleccionar la tarjeta MicroSD donde se instalará la imagen.
+* Una vez que el sistema está cargado en la tarjeta, se puede proceder a insertarla cuidadosamente en la RaspPi
 
 ## Etapa 2. Conexión.
 * Se debe asegurar que el cargador cubre con los requisitos de voltaje, para no causar daño en la tarjeta.
-2. Conectar todos los periféricos a la tarjeta RaspPi antes de conectar el cargador.
-3. Una vez conectada la tarjeta se comienza a cargar el sistema operativo, es sumamente importante no desconectar de la corriente durante esté paso de carga ya que se pueden provocar daños a la tarjeta.
+*. Conectar todos los periféricos a la tarjeta RaspPi antes de conectar el cargador.
+* Una vez conectada la tarjeta se comienza a cargar el sistema operativo, es sumamente importante no desconectar de la corriente durante esté paso de carga ya que se pueden provocar daños a la tarjeta.
 
 ## Etapa 3. Configuración. 
 * Ingresar a una terminal de sistema operativo y ejecutar el comando :
@@ -38,15 +38,15 @@ Zavaleta Ibarra Luis Abraham<br>__
 **$ sudo raspi-config**
 
 * Se mostrará una lista de opciones donde se debe seleccionar ampliar la imagen
-3. Dentro de la misma ventana de configuración del sistema se puede realizar el cambio de contraseña de acceso. Para este ejercicio se hace uso de la contraseña : **lania1**
-4. Cambiar el hostname de la tarjeta para poder identificarla en la red, para este ejercicio se utiliza el nombre : 
+* Dentro de la misma ventana de configuración del sistema se puede realizar el cambio de contraseña de acceso. Para este ejercicio se hace uso de la contraseña : **lania1**
+* Cambiar el hostname de la tarjeta para poder identificarla en la red, para este ejercicio se utiliza el nombre : 
 
 **$ rpi-lania1**
 
 * Se reinicia la sesión para que cobren efecto los cambios, dar clic en **finish**
 * Al reiniciarle la tarjeta pedirá la contraseña que se modificó anteriormente.
-2. Abrir una terminal y realizar los siguientes pasos
-3. Actualizar la lista de paquetes del sistema operativo mediante el comando
+* Abrir una terminal y realizar los siguientes pasos
+* Actualizar la lista de paquetes del sistema operativo mediante el comando
 
 **$ sudo apt-get update**
 
