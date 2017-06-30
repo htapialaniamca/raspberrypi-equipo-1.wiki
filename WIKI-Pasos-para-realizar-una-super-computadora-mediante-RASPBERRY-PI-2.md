@@ -69,7 +69,7 @@ Zavaleta Ibarra Luis Abraham<br>__
 * Se debe obtener el paquete fuente de MPI de Argonne, para ello se ejecuta el comando: 
 <font color='red'>(**NOTA:** no se recomienda escribir manualmente la liga ya que puede ocasionar errores)</font>
 
-**$ wget http://www.mpich.org/static/tarballs/1.4.1p1/mpich2-1.4p1.tar.gz**
+**$ wget http://www.mpich.org/static/tarballs/1.4.1p1/mpich2-1.4.1p1.tar.gz**
 
 * Finalizada la descarga, desempaquetar el contenido del archivo con el comando:
 
