@@ -93,7 +93,7 @@ Zavaleta Ibarra Luis Abraham<br>__
 
 * Se procede a configurar mpi (instalado anteriormente) con el comando : <font color='red'>(**NOTA:** Es normal que este paso demore, durante esta practica tardo entre 10 y 20 min)</font>
 
-**$ sudo /home/pi/mpich2/mpich2-1.4.1p1/configure- prefix=/home/rpimpi/mpich2-install**
+**$ sudo /home/pi/mpich2/mpich2-1.4.1p1/configure -prefix=/home/rpimpi/mpich2-install**
 
 * Para crear los archivos se hace uso del comando : <font color='red'>(**NOTA:** Es normal que este paso demora, durante esta practica tardo entre 10 y 20 min)</font>
 
